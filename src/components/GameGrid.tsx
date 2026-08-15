@@ -1,0 +1,74 @@
+import { useRef, useCallback, useMemo } from 'react'
+import { useVirtualizer } from '@tanstack/react-virtual'
+import { GameCard } from './GameCard'
+import type { Game } from '../types'
+import { useColumnCount } from '../hooks/useColumnCount'
+
+interface GameGridProps {
+  games: Game[]
+}
+
+export function GameGrid({ games }: GameGridProps) {
+  const parentRef = useRef<HTMLDivElement>(null)
+  const columns = useColumnCount(parentRef)
+
+  const rows = useMemo(() => {
+    const result: Game[][] = []
+    for (let i = 0; i < games.length; i += columns) {
+      result.push(games.slice(i, i + columns))
+    }
+    return result
+  }, [games, columns])
+
+  const virtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: useCallback(() => 220, []),
+    overscan: 3,
+  })
+
+  if (games.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-neutral-400">
+        <svg className="w-16 h-16 mb-4 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <p className="text-lg font-medium">No games found</p>
+        <p className="text-sm mt-1">Try adjusting your search or filters</p>
+      </div>
+    )
+  }
+
+  return (
+    <div ref={parentRef} className="h-[calc(100vh-220px)] overflow-auto scrollbar-hide">
+      <div
+        className="relative w-full"
+        style={{ height: `${virtualizer.getTotalSize()}px` }}
+      >
+        {virtualizer.getVirtualItems().map((virtualRow) => (
+          <div
+            key={virtualRow.key}
+            className="absolute top-0 left-0 w-full"
+            style={{
+              height: `${virtualRow.size}px`,
+              transform: `translateY(${virtualRow.start}px)`,
+            }}
+          >
+            <div
+              className="grid gap-4 px-1"
+              style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+            >
+              {rows[virtualRow.index].map((game) => (
+                <GameCard key={game.id} game={game} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="text-center py-4 text-sm text-neutral-500">
+        Showing {games.length} games
+      </div>
+    </div>
+  )
+}
