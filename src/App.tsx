@@ -13,7 +13,7 @@ export default function App() {
   const [provider, setProvider] = useState<string | null>(null)
 
   const debouncedSearch = useDebounce(search, 200)
-  const filteredGames = useGames({
+  const { games: filteredGames, loading, error } = useGames({
     search: debouncedSearch,
     category,
     provider,
@@ -42,7 +42,20 @@ export default function App() {
         <div className="mb-4">
           <ProviderFilter active={provider} onChange={setProvider} />
         </div>
-        <GameGrid games={filteredGames} />
+
+        {error ? (
+          <div className="flex flex-col items-center justify-center py-20 text-neutral-400">
+            <p className="text-lg font-medium text-red-400">{error}</p>
+            <button
+              onClick={() => setSearch(search)}
+              className="mt-3 px-4 py-2 text-sm bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
+            >
+              Try again
+            </button>
+          </div>
+        ) : (
+          <GameGrid games={filteredGames} loading={loading} />
+        )}
       </main>
     </div>
   )

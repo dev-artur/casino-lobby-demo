@@ -6,9 +6,10 @@ import { useColumnCount } from '../hooks/useColumnCount'
 
 interface GameGridProps {
   games: Game[]
+  loading?: boolean
 }
 
-export function GameGrid({ games }: GameGridProps) {
+export function GameGrid({ games, loading = false }: GameGridProps) {
   const parentRef = useRef<HTMLDivElement>(null)
   const columns = useColumnCount(parentRef)
 
@@ -26,6 +27,22 @@ export function GameGrid({ games }: GameGridProps) {
     estimateSize: useCallback(() => 220, []),
     overscan: 3,
   })
+
+  if (loading) {
+    return (
+      <div className="grid gap-4 px-1" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        {Array.from({ length: columns * 3 }, (_, i) => (
+          <div key={i} className="rounded-xl overflow-hidden bg-neutral-800">
+            <div className="aspect-[3/2] bg-neutral-700 animate-pulse" />
+            <div className="p-3">
+              <div className="h-4 w-3/4 bg-neutral-700 rounded animate-pulse" />
+              <div className="h-3 w-1/2 bg-neutral-700 rounded animate-pulse mt-2" />
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   if (games.length === 0) {
     return (
