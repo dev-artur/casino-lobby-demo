@@ -1,5 +1,7 @@
 # Casino Lobby Demo
 
+[![CI](https://github.com/dev-artur/casino-lobby-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-artur/casino-lobby-demo/actions/workflows/ci.yml)
+
 A frontend demo of a casino game lobby — the kind of filtered, searchable game grid you'd find on sites like Stake or 1win.
 
 Built with React 19, TypeScript, Vite, and Tailwind CSS 4.
