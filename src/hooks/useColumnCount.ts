@@ -1,7 +1,7 @@
 import { useState, useEffect, type RefObject } from 'react'
 
 function getColumns(width: number): number {
-  if (width < 480) return 2
+  if (width < 640) return 2
   if (width < 768) return 3
   if (width < 1024) return 4
   if (width < 1280) return 5

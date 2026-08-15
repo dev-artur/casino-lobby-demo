@@ -5,6 +5,10 @@ body {
   background: #0a0a0b;
 }
 
+button {
+  cursor: pointer;
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;

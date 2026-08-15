@@ -19,17 +19,20 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#0a0a0b] text-white">
       <header className="sticky top-0 z-50 bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between mb-4">
+        <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4">
+          <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center text-sm font-bold">
+              <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center text-sm font-bold shrink-0">
                 C
               </div>
               <h1 className="text-lg font-semibold tracking-tight">Casino Lobby</h1>
             </div>
-            <div className="w-full max-w-md ml-6">
+            <div className="hidden sm:block w-full max-w-md ml-6">
               <SearchBar value={filters.search} onChange={setSearch} />
             </div>
+          </div>
+          <div className="mb-3 sm:hidden">
+            <SearchBar value={filters.search} onChange={setSearch} />
           </div>
           <CategoryFilter active={filters.category} onChange={setCategory} />
         </div>
