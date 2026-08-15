@@ -2,11 +2,13 @@
 
 [![CI](https://github.com/dev-artur/casino-lobby-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-artur/casino-lobby-demo/actions/workflows/ci.yml)
 
+**[Live demo → casino-lobby-demo.vercel.app](https://casino-lobby-demo.vercel.app)**
+
 A frontend demo of a casino game lobby — the kind of filtered, searchable game grid you'd find on sites like Stake or 1win.
 
 Built with React 19, TypeScript, Vite, and Tailwind CSS 4.
 
-## Running it
+## Running it locally
 
 ```
 npm install
