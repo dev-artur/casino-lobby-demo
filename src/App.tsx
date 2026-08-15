@@ -1,22 +1,19 @@
-import { useState } from 'react'
 import { SearchBar } from './components/SearchBar'
 import { CategoryFilter } from './components/CategoryFilter'
 import { ProviderFilter } from './components/ProviderFilter'
 import { GameGrid } from './components/GameGrid'
 import { useGames } from './hooks/useGames'
 import { useDebounce } from './hooks/useDebounce'
-import type { GameCategory } from './types'
+import { useLobbyFilters } from './hooks/useLobbyFilters'
 
 export default function App() {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState<GameCategory | null>(null)
-  const [provider, setProvider] = useState<string | null>(null)
+  const { filters, setSearch, setCategory, setProvider } = useLobbyFilters()
 
-  const debouncedSearch = useDebounce(search, 200)
+  const debouncedSearch = useDebounce(filters.search, 200)
   const { games: filteredGames, loading, error } = useGames({
     search: debouncedSearch,
-    category,
-    provider,
+    category: filters.category,
+    provider: filters.provider,
   })
 
   return (
@@ -31,23 +28,23 @@ export default function App() {
               <h1 className="text-lg font-semibold tracking-tight">Casino Lobby</h1>
             </div>
             <div className="w-full max-w-md ml-6">
-              <SearchBar value={search} onChange={setSearch} />
+              <SearchBar value={filters.search} onChange={setSearch} />
             </div>
           </div>
-          <CategoryFilter active={category} onChange={setCategory} />
+          <CategoryFilter active={filters.category} onChange={setCategory} />
         </div>
       </header>
 
       <main className="max-w-7xl mx-auto px-4 py-4">
         <div className="mb-4">
-          <ProviderFilter active={provider} onChange={setProvider} />
+          <ProviderFilter active={filters.provider} onChange={setProvider} />
         </div>
 
         {error ? (
           <div className="flex flex-col items-center justify-center py-20 text-neutral-400">
             <p className="text-lg font-medium text-red-400">{error}</p>
             <button
-              onClick={() => setSearch(search)}
+              onClick={() => setSearch(filters.search)}
               className="mt-3 px-4 py-2 text-sm bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
             >
               Try again
